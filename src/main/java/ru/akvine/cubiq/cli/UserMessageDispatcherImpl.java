@@ -14,7 +14,13 @@ public class UserMessageDispatcherImpl implements UserMessageDispatcher {
 
     @Override
     public String doDispatch(String prompt) {
-        Command command = Command.safeFrom(prompt);
-        return facade.get(command).handle(prompt);
+        Command command;
+        try {
+            command = Command.safeFrom(prompt.split(" ")[0]);
+        } catch (IllegalArgumentException exception) {
+            return "Неизвестная команда, попробуйте еще раз";
+        }
+
+        return facade.get(command).handle(prompt).toString();
     }
 }

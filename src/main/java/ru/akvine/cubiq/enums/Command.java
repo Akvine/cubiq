@@ -18,7 +18,10 @@ public enum Command {
     ), "list.code", "Показать список элементов"),
     EXIT(Set.of(
             "/exit", "exit", "ex"
-    ), "exit.code", "Выйти из приложения");
+    ), "exit.code", "Выйти из приложения"),
+    CALCULATE(Set.of(
+            "/calc", "calc", "calculate", "/calculate"
+    ), "calculate.code", "Расчитать необходимое кол-во ресурсов");
 
     private final Set<String> values;
     private final String descriptionCode;

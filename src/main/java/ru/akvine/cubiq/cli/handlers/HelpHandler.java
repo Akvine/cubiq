@@ -6,7 +6,7 @@ import ru.akvine.cubiq.enums.Command;
 
 @Component
 @ConditionalOnProperty(name = "cli.enabled", havingValue = "true")
-public class HelpHandler implements CommandHandler {
+public class HelpHandler implements CommandHandler<String> {
     @Override
     public String handle(String prompt) {
         StringBuilder sb = new StringBuilder("Доступные команды:\n");

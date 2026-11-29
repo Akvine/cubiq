@@ -4,9 +4,7 @@ import org.apache.commons.collections4.MapUtils;
 import ru.akvine.cubiq.repositories.ItemRepository;
 import ru.akvine.cubiq.repositories.entities.ItemEntity;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -15,8 +13,32 @@ public class InMemoryItemRepository implements ItemRepository {
     private final static AtomicLong ID_SEQUENCE = new AtomicLong(0);
 
     @Override
+    public Optional<ItemEntity> findById(Long id) {
+        if (ITEMS.containsKey(id)) {
+            return Optional.of(ITEMS.get(id));
+        }
+
+        return Optional.empty();
+    }
+
+    @Override
     public List<ItemEntity> findAll() {
         return new ArrayList<>(ITEMS.values());
+    }
+
+    @Override
+    public List<ItemEntity> findAll(Collection<Long> ids) {
+        // remove duplicates
+        Set<Long> identificators = new HashSet<>(ids);
+
+        List<ItemEntity> result = new ArrayList<>();
+        for (Long id : identificators) {
+            if (ITEMS.containsKey(id)) {
+                result.add(ITEMS.get(id));
+            }
+        }
+
+        return result;
     }
 
     @Override

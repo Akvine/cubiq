@@ -23,8 +23,8 @@ public class ItemModel {
         this.itemType = entity.getItemType();
         this.links = entity.getLinks();
 
-        if (itemType == ItemType.BASE && MapUtils.isEmpty(links)) {
-            throw new IllegalStateException("Item with type [BASE] can't have links on another items");
+        if (itemType == ItemType.BASE && !MapUtils.isEmpty(links)) {
+            throw new IllegalStateException("Item with type [BASE] can't have links on another items. Item problem id: " + id + ", name: " + name);
         }
 
         this.existsInMinecraft = entity.isExistsInMinecraft();

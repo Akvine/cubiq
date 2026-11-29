@@ -13,7 +13,7 @@ import java.util.List;
 @Component
 @ConditionalOnProperty(name = "cli.enabled", havingValue = "true")
 @AllArgsConstructor
-public class ListCommandHandler implements CommandHandler {
+public class ListCommandHandler implements CommandHandler<String> {
     private final ItemRepository itemRepository;
 
     private static final String NEW_LINE = "\n";
