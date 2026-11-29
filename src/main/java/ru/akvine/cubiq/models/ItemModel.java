@@ -14,6 +14,7 @@ public class ItemModel {
     private Long id;
     private String name;
     private ItemType itemType;
+    private boolean existsInMinecraft;
     private Map<Long, Integer> links;
 
     public ItemModel(ItemEntity entity) {
@@ -25,6 +26,8 @@ public class ItemModel {
         if (itemType == ItemType.BASE && MapUtils.isEmpty(links)) {
             throw new IllegalStateException("Item with type [BASE] can't have links on another items");
         }
+
+        this.existsInMinecraft = entity.isExistsInMinecraft();
     }
 
 }

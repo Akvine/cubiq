@@ -87,9 +87,11 @@ public class ItemEntityFileJob {
                 for (CSVRecord record : parser) {
                     ItemEntity item = new ItemEntity();
 
+                    // TODO: подумать насчет маппера отдельного для всех новых полей, чтоб не нужно было еще и тут добавлять
                     // Каждый раз, когда подгружаем в оперативную память - нужно занулять ID, чтоб ItemRepository сам его присвоил
                     item.setName(record.get("name"));
                     item.setItemType(ItemType.safeFrom(record.get("itemType")));
+                    item.setExistsInMinecraft(Boolean.parseBoolean(record.get("existsInMinecraft")));
 
                     String linksRaw = record.get("links");
                     if (StringUtils.isNotBlank(linksRaw)) {

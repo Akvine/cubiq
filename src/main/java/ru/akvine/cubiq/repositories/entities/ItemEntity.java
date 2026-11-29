@@ -15,4 +15,5 @@ public class ItemEntity {
     private String name;
     private ItemType itemType;
     private Map<Long, Integer> links;
+    private boolean existsInMinecraft;
 }
