@@ -6,8 +6,8 @@ import ru.akvine.cubiq.enums.Command;
 
 import java.util.Map;
 
-public class CommandHandlersFacade extends Facade<Command, CommandHandler> {
-    public CommandHandlersFacade(Map<Command, CommandHandler> map) {
+public class CommandHandlersFacade extends Facade<Command, CommandHandler<?>> {
+    public CommandHandlersFacade(Map<Command, CommandHandler<?>> map) {
         super(map);
     }
 }

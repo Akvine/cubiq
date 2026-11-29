@@ -16,8 +16,8 @@ import static java.util.stream.Collectors.toMap;
 public class FacadesConfig {
 
     @Bean
-    public CommandHandlersFacade commandHandlersFacade(List<CommandHandler> handlers) {
-        Map<Command, CommandHandler> commandHandlers =
+    public CommandHandlersFacade commandHandlersFacade(List<CommandHandler<?>> handlers) {
+        Map<Command, CommandHandler<?>> commandHandlers =
                 handlers.stream().collect(toMap(CommandHandler::getByType, identity()));
         return new CommandHandlersFacade(commandHandlers);
     }
