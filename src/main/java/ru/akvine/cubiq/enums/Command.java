@@ -11,16 +11,16 @@ import java.util.Set;
 @AllArgsConstructor
 public enum Command {
     HELP(Set.of(
-            "/help", "help"
+            "/help", "/hp"
     ), "help.code", "Показать список доступных команд"),
     LIST(Set.of(
-            "/list", "list"
+            "/list", "/ls"
     ), "list.code", "Показать список элементов"),
     EXIT(Set.of(
-            "/exit", "exit", "ex"
+            "/exit", "/ex"
     ), "exit.code", "Выйти из приложения"),
     CALCULATE(Set.of(
-            "/calc", "calc", "calculate", "/calculate"
+            "/calc", "/calculate"
     ), "calculate.code", "Расчитать необходимое кол-во ресурсов");
 
     private final Set<String> values;

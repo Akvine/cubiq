@@ -1,4 +1,4 @@
-package ru.akvine.cubiq.cli.handlers;
+package ru.akvine.cubiq.cli.handlers.command;
 
 import lombok.AllArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;

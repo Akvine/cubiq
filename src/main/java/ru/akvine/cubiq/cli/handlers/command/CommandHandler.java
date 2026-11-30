@@ -1,4 +1,4 @@
-package ru.akvine.cubiq.cli.handlers;
+package ru.akvine.cubiq.cli.handlers.command;
 
 import ru.akvine.cubiq.enums.Command;
 

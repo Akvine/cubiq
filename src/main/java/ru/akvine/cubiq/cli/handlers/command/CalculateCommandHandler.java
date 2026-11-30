@@ -1,8 +1,6 @@
-package ru.akvine.cubiq.cli.handlers;
+package ru.akvine.cubiq.cli.handlers.command;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.stereotype.Component;
 import ru.akvine.cubiq.cli.annotations.CliComponent;
 import ru.akvine.cubiq.enums.Command;
 import ru.akvine.cubiq.models.ItemModel;
