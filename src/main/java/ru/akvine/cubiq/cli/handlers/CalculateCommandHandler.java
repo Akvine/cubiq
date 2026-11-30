@@ -3,6 +3,7 @@ package ru.akvine.cubiq.cli.handlers;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
+import ru.akvine.cubiq.cli.annotations.CliComponent;
 import ru.akvine.cubiq.enums.Command;
 import ru.akvine.cubiq.models.ItemModel;
 import ru.akvine.cubiq.services.CalculatorService;
@@ -14,8 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-@Component
-@ConditionalOnProperty(name = "cli.enabled", havingValue = "true")
+@CliComponent
 @RequiredArgsConstructor
 public class CalculateCommandHandler implements CommandHandler<String> {
     private final CalculatorService calculatorService;

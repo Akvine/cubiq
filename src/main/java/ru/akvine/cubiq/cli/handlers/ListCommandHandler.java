@@ -2,16 +2,14 @@ package ru.akvine.cubiq.cli.handlers;
 
 import lombok.AllArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.stereotype.Component;
+import ru.akvine.cubiq.cli.annotations.CliComponent;
 import ru.akvine.cubiq.enums.Command;
 import ru.akvine.cubiq.repositories.ItemRepository;
 import ru.akvine.cubiq.repositories.entities.ItemEntity;
 
 import java.util.List;
 
-@Component
-@ConditionalOnProperty(name = "cli.enabled", havingValue = "true")
+@CliComponent
 @AllArgsConstructor
 public class ListCommandHandler implements CommandHandler<String> {
     private final ItemRepository itemRepository;

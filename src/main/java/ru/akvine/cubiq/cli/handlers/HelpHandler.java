@@ -1,11 +1,9 @@
 package ru.akvine.cubiq.cli.handlers;
 
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.stereotype.Component;
+import ru.akvine.cubiq.cli.annotations.CliComponent;
 import ru.akvine.cubiq.enums.Command;
 
-@Component
-@ConditionalOnProperty(name = "cli.enabled", havingValue = "true")
+@CliComponent
 public class HelpHandler implements CommandHandler<String> {
     @Override
     public String handle(String prompt) {

@@ -1,14 +1,12 @@
 package ru.akvine.cubiq.cli;
 
-import lombok.AllArgsConstructor;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.stereotype.Component;
+import lombok.RequiredArgsConstructor;
+import ru.akvine.cubiq.cli.annotations.CliComponent;
 import ru.akvine.cubiq.enums.Command;
 import ru.akvine.cubiq.registry.CommandHandlersRegistry;
 
-@Component
-@AllArgsConstructor
-@ConditionalOnProperty(name = "cli.enabled", havingValue = "true")
+@CliComponent
+@RequiredArgsConstructor
 public class UserMessageDispatcherImpl implements UserMessageDispatcher {
     private final CommandHandlersRegistry facade;
 
