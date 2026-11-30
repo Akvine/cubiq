@@ -8,6 +8,8 @@ import ru.akvine.cubiq.models.ItemModel;
 import ru.akvine.cubiq.services.CalculatorService;
 import ru.akvine.cubiq.services.ItemService;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -21,12 +23,15 @@ public class CalculateCommandHandler implements CommandHandler<String> {
 
     @Override
     public String handle(String prompt) {
-        Map<Long, Integer> result = calculatorService.calculate(Long.valueOf(prompt.split(" ")[1]));
+        Map<Long, BigDecimal> result = calculatorService.calculate(Long.valueOf(prompt.split(" ")[1]));
         List<ItemModel> items = itemService.getAll(result.keySet());
         return toString(convertToNames(result, items));
     }
 
-    private Map<String, Integer> convertToNames(Map<Long, Integer> result, List<ItemModel> items) {
+    private Map<String, BigDecimal> convertToNames(
+            Map<Long, BigDecimal> result,
+            List<ItemModel> items
+    ) {
         Map<Long, String> names = items.stream()
                 .collect(Collectors.toMap(
                         ItemModel::getId,
@@ -40,9 +45,13 @@ public class CalculateCommandHandler implements CommandHandler<String> {
                 ));
     }
 
-    private String toString(Map<String, Integer> map) {
+    private String toString(Map<String, BigDecimal> map) {
         return map.entrySet().stream()
-                .map(entry -> entry.getKey() + " — " + entry.getValue() + " шт.")
+                .map(entry -> entry.getKey() + " — "
+                        + entry.getValue()
+                        .setScale(0, RoundingMode.CEILING)
+                        .toPlainString()
+                        + " шт.")
                 .collect(Collectors.joining("\n"));
     }
 

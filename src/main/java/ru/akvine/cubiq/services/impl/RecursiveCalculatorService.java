@@ -7,6 +7,7 @@ import ru.akvine.cubiq.models.ItemModel;
 import ru.akvine.cubiq.services.CalculatorService;
 import ru.akvine.cubiq.services.ItemService;
 
+import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -16,24 +17,25 @@ public class RecursiveCalculatorService implements CalculatorService {
     private final ItemService itemService;
 
     @Override
-    public Map<Long, Integer> calculate(Long id) {
+    public Map<Long, BigDecimal> calculate(Long id) {
         ItemModel item = itemService.getById(id);
+
         if (ItemType.BASE == item.getItemType()) {
-            return Map.of(id, 1);
+            return Map.of(id, BigDecimal.ONE);
         }
 
-        Map<Long, Integer> result = new HashMap<>();
+        Map<Long, BigDecimal> result = new HashMap<>();
 
-        for (Map.Entry<Long, Integer> entry : item.getLinks().entrySet()) {
+        for (Map.Entry<Long, BigDecimal> entry : item.getLinks().entrySet()) {
             Long linkedId = entry.getKey();
-            Integer quantity = entry.getValue();
+            BigDecimal quantity = entry.getValue();
 
-            Map<Long, Integer> nestedItems = calculate(linkedId);
+            Map<Long, BigDecimal> nestedItems = calculate(linkedId);
             nestedItems.forEach((baseId, baseQuantity) ->
                     result.merge(
                             baseId,
-                            baseQuantity * quantity,
-                            Integer::sum
+                            baseQuantity.multiply(quantity),
+                            BigDecimal::add
                     )
             );
         }

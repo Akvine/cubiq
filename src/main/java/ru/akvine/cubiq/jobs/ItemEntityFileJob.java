@@ -23,6 +23,7 @@ import ru.akvine.cubiq.utils.ReflectionUtils;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.io.Reader;
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -111,13 +112,13 @@ public class ItemEntityFileJob {
         }
     }
 
-    private Map<Long, Integer> transform(String linksRaw) {
+    private Map<Long, BigDecimal> transform(String linksRaw) {
         return Arrays.stream(linksRaw.split(","))
                 .map(String::trim)
                 .map(entry -> entry.split(":"))
                 .collect(Collectors.toMap(
                         entry -> Long.parseLong(entry[0].trim()),
-                        entry -> Integer.parseInt(entry[1].trim())
+                        entry -> new BigDecimal(entry[1].trim())
                 ));
     }
 }

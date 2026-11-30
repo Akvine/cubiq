@@ -6,6 +6,7 @@ import org.apache.commons.collections4.MapUtils;
 import ru.akvine.cubiq.enums.ItemType;
 import ru.akvine.cubiq.repositories.entities.ItemEntity;
 
+import java.math.BigDecimal;
 import java.util.Map;
 
 @Data
@@ -15,7 +16,7 @@ public class ItemModel {
     private String name;
     private ItemType itemType;
     private boolean existsInMinecraft;
-    private Map<Long, Integer> links;
+    private Map<Long, BigDecimal> links;
 
     public ItemModel(ItemEntity entity) {
         this.id = entity.getId();
