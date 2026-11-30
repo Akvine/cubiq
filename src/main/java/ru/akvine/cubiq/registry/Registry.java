@@ -1,9 +1,9 @@
-package ru.akvine.cubiq.facades;
+package ru.akvine.cubiq.registry;
 
 import java.util.Map;
 
 /**
- * Абстрактный фасад для доступа к Spring-бинам по ключу.
+ * Абстрактный реестр для доступа к Spring-бинам по типизированному ключу.
  * <p>
  * <p>
  * Spring собирает зарегистрированные бины соответствующего типа в коллекцию,
@@ -14,10 +14,10 @@ import java.util.Map;
  * @param <K> тип ключа, по которому идентифицируется бин
  * @param <V> тип бинов, доступных через фасад
  **/
-public abstract class Facade<K, V> {
+public abstract class Registry<K, V> {
     protected final Map<K, V> map;
 
-    protected Facade(Map<K, V> map) {
+    protected Registry(Map<K, V> map) {
         this.map = map;
     }
 
