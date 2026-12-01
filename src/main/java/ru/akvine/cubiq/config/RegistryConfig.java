@@ -6,10 +6,11 @@ import ru.akvine.cubiq.cli.handlers.command.CommandHandler;
 import ru.akvine.cubiq.cli.handlers.state.StateHandler;
 import ru.akvine.cubiq.cli.views.View;
 import ru.akvine.cubiq.enums.Command;
+import ru.akvine.cubiq.enums.FileType;
 import ru.akvine.cubiq.enums.UserState;
-import ru.akvine.cubiq.registry.CommandHandlersRegistry;
-import ru.akvine.cubiq.registry.StateHandlersRegistry;
-import ru.akvine.cubiq.registry.ViewsRegistry;
+import ru.akvine.cubiq.mappers.FileEntityMapper;
+import ru.akvine.cubiq.readers.FileProcessor;
+import ru.akvine.cubiq.registry.*;
 
 import java.util.List;
 import java.util.Map;
@@ -39,5 +40,19 @@ public class RegistryConfig {
         Map<UserState, StateHandler> handlersMap =
                 handlers.stream().collect(toMap(StateHandler::getState, identity()));
         return new StateHandlersRegistry(handlersMap);
+    }
+
+    @Bean
+    public MappersRegistry mappersRegistry(List<FileEntityMapper<?, ?>> mappers) {
+        Map<String, FileEntityMapper<?, ?>> mappersMap =
+                mappers.stream().collect(toMap(FileEntityMapper::getUniqueKey, identity()));
+        return new MappersRegistry(mappersMap);
+    }
+
+    @Bean
+    public FileProcessorRegistry fileReaderRegistry(List<FileProcessor> readers) {
+        Map<FileType, FileProcessor> readersMap =
+                readers.stream().collect(toMap(FileProcessor::getType, identity()));
+        return new FileProcessorRegistry(readersMap);
     }
 }

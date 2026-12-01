@@ -49,6 +49,11 @@ public class InMemoryItemRepository implements ItemRepository {
             return entityToSave;
         } else {
             ItemEntity entityFromCache = ITEMS.get(entityToSave.getId());
+            if (entityFromCache == null) {
+                ITEMS.put(entityToSave.getId(), entityToSave);
+                ID_SEQUENCE.incrementAndGet();
+                return entityToSave;
+            }
 
             if (!entityFromCache.getName().equals(entityToSave.getName())) {
                 entityFromCache.setName(entityToSave.getName());

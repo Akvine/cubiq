@@ -21,4 +21,8 @@ public class ReflectionUtils {
 
         return fieldNames;
     }
+
+    public List<Field> getFields(Class<?> clazz) {
+        return List.of(clazz.getDeclaredFields());
+    }
 }
