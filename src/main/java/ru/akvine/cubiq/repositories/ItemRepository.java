@@ -14,4 +14,6 @@ public interface ItemRepository {
     List<ItemEntity> findAll(Collection<Long> ids);
 
     ItemEntity save(ItemEntity entityToSave);
+
+    List<ItemEntity> saveAll(Collection<ItemEntity> entitiesToSave);
 }

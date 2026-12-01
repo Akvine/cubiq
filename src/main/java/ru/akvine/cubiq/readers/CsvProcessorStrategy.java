@@ -17,15 +17,17 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 @CliComponent
 @RequiredArgsConstructor
-public class CsvProcessorStrategy implements FileProcessor {
+public class CsvProcessorStrategy implements FileProcessor<ItemEntity> {
     private final MappersRegistry mappers;
-    private final ItemRepository itemRepository;
 
     @Override
-    public void readAndProcess(Path path) {
+    public List<ItemEntity> read(Path path, int startPosition, int limit) {
+        List<ItemEntity> result = new ArrayList<>(limit);
         try (Reader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8);
              CSVParser parser = CSVFormat.DEFAULT.builder()
                      .setHeader()
@@ -37,9 +39,24 @@ public class CsvProcessorStrategy implements FileProcessor {
             FileEntityMapper<CSVRecord, ItemEntity> mapper =
                     (FileEntityMapper<CSVRecord, ItemEntity>)
                             mappers.get(getType().name() + "_"  + ItemEntity.class.getSimpleName());
+
+            int position = 0;
             for (CSVRecord record : parser) {
-                itemRepository.save(mapper.map(record));
+
+                position++;
+
+                if (position < startPosition) {
+                    continue;
+                }
+
+                if (position > startPosition + limit) {
+                    break;
+                }
+
+                result.add(mapper.map(record));
             }
+
+            return result;
         } catch (IOException exception) {
             String errorMessage = "Error while load csv file in " + getClass().getSimpleName() + ". Error: " + exception.getMessage();
             throw new LoadCsvFileException(errorMessage, exception);

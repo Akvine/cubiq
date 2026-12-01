@@ -72,4 +72,13 @@ public class InMemoryItemRepository implements ItemRepository {
         return entityToSave;
     }
 
+    @Override
+    public List<ItemEntity> saveAll(Collection<ItemEntity> entitiesToSave) {
+        List<ItemEntity> saved = new ArrayList<>();
+        for (ItemEntity entity : entitiesToSave) {
+            saved.add(save(entity));
+        }
+        return saved;
+    }
+
 }

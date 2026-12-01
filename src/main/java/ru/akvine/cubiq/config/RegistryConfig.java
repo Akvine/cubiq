@@ -50,8 +50,8 @@ public class RegistryConfig {
     }
 
     @Bean
-    public FileProcessorRegistry fileReaderRegistry(List<FileProcessor> readers) {
-        Map<FileType, FileProcessor> readersMap =
+    public FileProcessorRegistry fileReaderRegistry(List<FileProcessor<?>> readers) {
+        Map<FileType, FileProcessor<?>> readersMap =
                 readers.stream().collect(toMap(FileProcessor::getType, identity()));
         return new FileProcessorRegistry(readersMap);
     }

@@ -12,7 +12,9 @@ import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import ru.akvine.cubiq.enums.FileType;
+import ru.akvine.cubiq.readers.FileProcessor;
 import ru.akvine.cubiq.registry.FileProcessorRegistry;
+import ru.akvine.cubiq.repositories.ItemRepository;
 import ru.akvine.cubiq.repositories.entities.ItemEntity;
 import ru.akvine.cubiq.utils.FileUtils;
 import ru.akvine.cubiq.utils.ReflectionUtils;
@@ -23,6 +25,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
+import java.util.List;
 
 @Component
 @Slf4j
@@ -30,19 +34,26 @@ import java.nio.file.StandardOpenOption;
 public class ItemEntityFileJob {
     private final FileProcessorRegistry fileProcessorRegistry;
 
+    private final ItemRepository itemRepository;
+
     private final boolean itemsLoadFromFileEnabled;
+    private final int batchLimitSize;
     private final boolean itemsSaveToFileEnabled;
+
     private final Path filePath;
     private final FileType fileType;
 
     @Autowired
     public ItemEntityFileJob(FileProcessorRegistry fileProcessorRegistry,
+                             ItemRepository itemRepository,
                              @Value("${items.load.from.file.enabled}") boolean itemsLoadFromFileEnabled,
+                             @Value("${items.load.from.file.batch.limit.size}") int batchLimitSize,
                              @Value("${items.save.to.file.enabled}") boolean itemsSaveToFileEnabled,
                              @Value("${items.file.path}") String itemsFilePath) {
         this.fileProcessorRegistry = fileProcessorRegistry;
         this.itemsLoadFromFileEnabled = itemsLoadFromFileEnabled;
         this.itemsSaveToFileEnabled = itemsSaveToFileEnabled;
+        this.batchLimitSize = batchLimitSize;
 
         if ((itemsLoadFromFileEnabled || itemsSaveToFileEnabled) && StringUtils.isBlank(itemsFilePath)) {
             throw new IllegalArgumentException("[items.file.path] property can't be blank!");
@@ -55,6 +66,7 @@ public class ItemEntityFileJob {
             throw new IllegalArgumentException("[items.file.path] property contains unsupported by app extension");
         }
         this.fileType = type;
+        this.itemRepository = itemRepository;
     }
 
     @PostConstruct
@@ -76,7 +88,18 @@ public class ItemEntityFileJob {
     public void load() {
         // Загружаем данные в ApplicationReadyEvent, чтобы гарантированно все прокси уже были навешаны
         if (itemsLoadFromFileEnabled) {
-            fileProcessorRegistry.get(fileType).readAndProcess(filePath);
+            FileProcessor<ItemEntity> fileProcessor = (FileProcessor<ItemEntity>) fileProcessorRegistry.get(fileType);
+            int startPosition = 0;
+            while (true) {
+                List<ItemEntity> items = fileProcessor.read(filePath, startPosition + 1, batchLimitSize);
+                if (items.isEmpty()) {
+                    break;
+                }
+
+                itemRepository.saveAll(items);
+                startPosition += items.size();
+            }
+
         } else {
             log.info("Load items from file disabled!");
         }
