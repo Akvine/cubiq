@@ -5,6 +5,7 @@ import org.apache.commons.lang3.StringUtils;
 import ru.akvine.cubiq.cli.annotations.CliComponent;
 import ru.akvine.cubiq.enums.EntityMappingErrorPolicy;
 import ru.akvine.cubiq.enums.FileType;
+import ru.akvine.cubiq.enums.ItemType;
 import ru.akvine.cubiq.repositories.entities.ItemEntity;
 
 import java.math.BigDecimal;
@@ -21,8 +22,10 @@ public class ItemEntityCsvMapper extends FileEntityCsvMapper<ItemEntity> {
         ItemEntity entity = super.map(record);
 
         String linksRaw = record.get("links");
+        entity.setItemType(ItemType.BASE);
         if (!StringUtils.isBlank(linksRaw)) {
             entity.setLinks(transform(linksRaw));
+            entity.setItemType(ItemType.CUSTOM);
         }
 
         return entity;
@@ -42,7 +45,7 @@ public class ItemEntityCsvMapper extends FileEntityCsvMapper<ItemEntity> {
     public Set<String> ignoreFields() {
         // links игнорируем, т.к. тут его нужно самостоятельно маппить в map.
         // Базовый маппер не должен знать о деталях маппинга сторонних сущностейй
-        return Set.of("links");
+        return Set.of("links", "itemType");
     }
 
     @Override
