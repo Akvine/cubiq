@@ -21,7 +21,12 @@ public enum Command {
     ), "exit.code", "Выйти из приложения"),
     CALCULATE(Set.of(
             "/calc", "/calculate"
-    ), "calculate.code", "Расчитать необходимое кол-во ресурсов");
+    ), "calculate.code", "Расчитать необходимое кол-во ресурсов"),
+    GREP(Set.of(
+            "/grep", "/gr"
+    ),
+            "grep.code",
+            "Найти предметы из списка по введенному пользователем тексту");
 
     private final Set<String> values;
     private final String descriptionCode;

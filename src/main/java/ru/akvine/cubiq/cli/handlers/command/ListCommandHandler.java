@@ -17,12 +17,12 @@ public class ListCommandHandler implements CommandHandler<String> {
     private static final String NEW_LINE = "\n";
 
     @Override
-    public String handle(String prompt) {
+    public String handle(String[] args) {
         StringBuilder sb = new StringBuilder();
 
         List<ItemEntity> items = itemRepository.findAll();
         if (CollectionUtils.isEmpty(items)) {
-            return "Нет ни одного Item";
+            return "Нет ни одного предмета";
         }
 
         int lastElementIndex = items.size() - 1;

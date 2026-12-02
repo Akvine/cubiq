@@ -16,18 +16,23 @@ public class UserMessageDispatcherImpl implements UserMessageDispatcher {
     private final StateStorage stateStorage;
     private final StateHandlersRegistry stateHandlersRegistry;
 
+    private static final String ARGS_WHITESPACE_DELIMITER = " ";
+    private static final int COMMAND_INDEX = 0;
+
     @Override
     public String doDispatch(String prompt) {
 
         if (StringUtils.isNotBlank(prompt) && prompt.startsWith("/")) {
             Command command;
+            // TODO: как будто лучше создать ValueObject, где будет храниться и команда, и аргументы для передачу в CommandHandlers
+            String[] commandWithArgs = prompt.split(ARGS_WHITESPACE_DELIMITER);
             try {
-                command = Command.safeFrom(prompt.split(" ")[0]);
+                command = Command.safeFrom(commandWithArgs[COMMAND_INDEX]);
             } catch (IllegalArgumentException exception) {
                 return "Неизвестная команда, попробуйте еще раз";
             }
 
-            return facade.get(command).handle(prompt).toString();
+            return facade.get(command).handle(commandWithArgs).toString();
         }
 
         if (!stateStorage.hasState()) {

@@ -6,7 +6,7 @@ import ru.akvine.cubiq.enums.Command;
 @CliComponent
 public class HelpHandler implements CommandHandler<String> {
     @Override
-    public String handle(String prompt) {
+    public String handle(String[] args) {
         StringBuilder sb = new StringBuilder("Доступные команды:\n");
 
         for (Command command : Command.values()) {

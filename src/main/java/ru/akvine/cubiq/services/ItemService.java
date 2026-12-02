@@ -9,4 +9,6 @@ public interface ItemService {
     ItemModel getById(Long id);
 
     List<ItemModel> getAll(Collection<Long> ids);
+
+    List<ItemModel> getAllByName(String name);
 }

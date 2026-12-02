@@ -9,6 +9,7 @@ import ru.akvine.cubiq.services.ItemService;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 
 @Service
 @RequiredArgsConstructor
@@ -26,5 +27,13 @@ public class ItemServiceImpl implements ItemService {
     @Override
     public List<ItemModel> getAll(Collection<Long> ids) {
         return itemRepository.findAll(ids).stream().map(ItemModel::new).toList();
+    }
+
+    @Override
+    public List<ItemModel> getAllByName(String name) {
+        return itemRepository.findAll().stream()
+                .filter(item -> item.getName().toLowerCase().contains(name.toLowerCase(Locale.ROOT)))
+                .map(ItemModel::new)
+                .toList();
     }
 }

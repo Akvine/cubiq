@@ -20,8 +20,8 @@ public class CalculateCommandHandler implements CommandHandler<String> {
     private final ItemService itemService;
 
     @Override
-    public String handle(String prompt) {
-        Map<Long, BigDecimal> result = calculatorService.calculate(Long.valueOf(prompt.split(" ")[1]));
+    public String handle(String[] args) {
+        Map<Long, BigDecimal> result = calculatorService.calculate(Long.valueOf(args[1]));
         List<ItemModel> items = itemService.getAll(result.keySet());
         return toString(convertToNames(result, items));
     }
