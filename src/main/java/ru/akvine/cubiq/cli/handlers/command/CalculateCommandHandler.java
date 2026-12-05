@@ -1,6 +1,7 @@
 package ru.akvine.cubiq.cli.handlers.command;
 
 import lombok.RequiredArgsConstructor;
+import ru.akvine.cubiq.cli.Payload;
 import ru.akvine.cubiq.cli.annotations.CliComponent;
 import ru.akvine.cubiq.enums.Command;
 import ru.akvine.cubiq.models.ItemModel;
@@ -20,8 +21,8 @@ public class CalculateCommandHandler implements CommandHandler<String> {
     private final ItemService itemService;
 
     @Override
-    public String handle(String[] args) {
-        Map<Long, BigDecimal> result = calculatorService.calculate(Long.valueOf(args[1]));
+    public String handle(Payload payload) {
+        Map<Long, BigDecimal> result = calculatorService.calculate(Long.valueOf(payload.getCommandArguments().getFirst()));
         List<ItemModel> items = itemService.getAll(result.keySet());
         return toString(convertToNames(result, items));
     }

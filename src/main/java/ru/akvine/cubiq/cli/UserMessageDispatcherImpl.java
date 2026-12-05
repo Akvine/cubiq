@@ -9,6 +9,9 @@ import ru.akvine.cubiq.enums.UserState;
 import ru.akvine.cubiq.registry.CommandHandlersRegistry;
 import ru.akvine.cubiq.registry.StateHandlersRegistry;
 
+import java.util.Arrays;
+import java.util.List;
+
 @CliComponent
 @RequiredArgsConstructor
 public class UserMessageDispatcherImpl implements UserMessageDispatcher {
@@ -20,25 +23,31 @@ public class UserMessageDispatcherImpl implements UserMessageDispatcher {
     private static final int COMMAND_INDEX = 0;
 
     @Override
-    public String doDispatch(String prompt) {
+    public String doDispatch(String userInput) {
+        Payload payload = new Payload(userInput);
 
-        if (StringUtils.isNotBlank(prompt) && prompt.startsWith("/")) {
+        if (isCommand(userInput)) {
             Command command;
-            // TODO: как будто лучше создать ValueObject, где будет храниться и команда, и аргументы для передачу в CommandHandlers
-            String[] commandWithArgs = prompt.split(ARGS_WHITESPACE_DELIMITER);
+            String[] commandWithArgs = userInput.split(ARGS_WHITESPACE_DELIMITER);
             try {
                 command = Command.safeFrom(commandWithArgs[COMMAND_INDEX]);
             } catch (IllegalArgumentException exception) {
                 return "Неизвестная команда, попробуйте еще раз";
             }
 
-            return facade.get(command).handle(commandWithArgs).toString();
+            List<String> arguments = Arrays.asList(commandWithArgs).subList(1, commandWithArgs.length);
+            payload.setCommandArguments(arguments);
+            return facade.get(command).handle(payload).toString();
         }
 
         if (!stateStorage.hasState()) {
             stateStorage.add(UserState.MAIN_MENU);
         }
 
-        return stateHandlersRegistry.get(stateStorage.getCurrentState()).handle(prompt);
+        return stateHandlersRegistry.get(stateStorage.getCurrentState()).handle(userInput);
+    }
+
+    private boolean isCommand(String userInput) {
+        return StringUtils.isNotBlank(userInput) && userInput.startsWith("/");
     }
 }

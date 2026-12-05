@@ -1,6 +1,7 @@
 package ru.akvine.cubiq.cli.handlers.command;
 
 import lombok.RequiredArgsConstructor;
+import ru.akvine.cubiq.cli.Payload;
 import ru.akvine.cubiq.cli.annotations.CliComponent;
 import ru.akvine.cubiq.enums.Command;
 import ru.akvine.cubiq.models.ItemModel;
@@ -14,10 +15,10 @@ public class GrepHandler implements CommandHandler<StringBuilder> {
     private final ItemService itemService;
 
     @Override
-    public StringBuilder handle(String[] args) {
+    public StringBuilder handle(Payload payload) {
         StringBuilder sb = new StringBuilder();
 
-        String name = args[1];
+        String name = payload.getCommandArguments().getFirst();
         List<ItemModel> items = itemService.getAllByName(name);
         for (ItemModel item : items) {
             // TODO: возможно, стоит подумать над классом, который принимает ItemModel и возвращает StringBuilder

@@ -1,9 +1,10 @@
 package ru.akvine.cubiq.cli.handlers.command;
 
+import ru.akvine.cubiq.cli.Payload;
 import ru.akvine.cubiq.enums.Command;
 
 public interface CommandHandler<R> {
-    R handle(String[] args);
+    R handle(Payload payload);
 
     Command getByType();
 }

@@ -2,6 +2,7 @@ package ru.akvine.cubiq.cli.handlers.command;
 
 import lombok.AllArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
+import ru.akvine.cubiq.cli.Payload;
 import ru.akvine.cubiq.cli.annotations.CliComponent;
 import ru.akvine.cubiq.enums.Command;
 import ru.akvine.cubiq.repositories.ItemRepository;
@@ -17,7 +18,7 @@ public class ListCommandHandler implements CommandHandler<String> {
     private static final String NEW_LINE = "\n";
 
     @Override
-    public String handle(String[] args) {
+    public String handle(Payload payload) {
         StringBuilder sb = new StringBuilder();
 
         List<ItemEntity> items = itemRepository.findAll();
