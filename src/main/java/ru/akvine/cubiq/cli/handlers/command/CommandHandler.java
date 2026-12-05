@@ -7,4 +7,8 @@ public interface CommandHandler<R> {
     R handle(Payload payload);
 
     Command getByType();
+
+    default int minArgsCountRequired() {
+        return 0;
+    }
 }

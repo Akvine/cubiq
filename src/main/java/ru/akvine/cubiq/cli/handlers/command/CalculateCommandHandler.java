@@ -16,12 +16,13 @@ import java.util.stream.Collectors;
 
 @CliComponent
 @RequiredArgsConstructor
-public class CalculateCommandHandler implements CommandHandler<String> {
+public class CalculateCommandHandler extends AbstractCommandHandler<String> {
     private final CalculatorService calculatorService;
     private final ItemService itemService;
 
     @Override
     public String handle(Payload payload) {
+        super.handle(payload);
         Map<Long, BigDecimal> result = calculatorService.calculate(Long.valueOf(payload.getCommandArguments().getFirst()));
         List<ItemModel> items = itemService.getAll(result.keySet());
         return toString(convertToNames(result, items));

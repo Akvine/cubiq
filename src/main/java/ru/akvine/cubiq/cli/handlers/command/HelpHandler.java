@@ -5,7 +5,7 @@ import ru.akvine.cubiq.cli.annotations.CliComponent;
 import ru.akvine.cubiq.enums.Command;
 
 @CliComponent
-public class HelpHandler implements CommandHandler<String> {
+public class HelpHandler extends AbstractCommandHandler<String> {
     @Override
     public String handle(Payload payload) {
         StringBuilder sb = new StringBuilder("Доступные команды:\n");

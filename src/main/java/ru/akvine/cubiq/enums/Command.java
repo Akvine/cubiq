@@ -46,4 +46,10 @@ public enum Command {
 
         throw new IllegalArgumentException("Command = [" + value + "] is not supported by app!");
     }
+
+
+    @Override
+    public String toString() {
+        return "/" + super.toString().toLowerCase(Locale.ROOT);
+    }
 }

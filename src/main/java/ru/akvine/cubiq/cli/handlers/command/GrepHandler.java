@@ -11,11 +11,12 @@ import java.util.List;
 
 @CliComponent
 @RequiredArgsConstructor
-public class GrepHandler implements CommandHandler<StringBuilder> {
+public class GrepHandler extends AbstractCommandHandler<StringBuilder> {
     private final ItemService itemService;
 
     @Override
     public StringBuilder handle(Payload payload) {
+        super.handle(payload);
         StringBuilder sb = new StringBuilder();
 
         String name = payload.getCommandArguments().getFirst();
@@ -32,5 +33,10 @@ public class GrepHandler implements CommandHandler<StringBuilder> {
     @Override
     public Command getByType() {
         return Command.GREP;
+    }
+
+    @Override
+    public int minArgsCountRequired() {
+        return 1;
     }
 }

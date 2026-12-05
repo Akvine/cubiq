@@ -12,7 +12,7 @@ import java.util.List;
 
 @CliComponent
 @AllArgsConstructor
-public class ListCommandHandler implements CommandHandler<String> {
+public class ListCommandHandler extends AbstractCommandHandler<String> {
     private final ItemRepository itemRepository;
 
     private static final String NEW_LINE = "\n";
